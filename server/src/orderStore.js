@@ -24,3 +24,10 @@ export function listOrders(status) {
   }
   return orders.slice();
 }
+
+// Clears all stored orders and resets the id counter.
+// Used by the automated tests to start each case from a clean state.
+export function resetStore() {
+  orders = [];
+  nextId = 1;
+}
