@@ -56,6 +56,23 @@ work the same way on **Linux, macOS, and Windows** (PowerShell, Git Bash, or WSL
 > shell/OS you intend to run the app in. `node_modules` is git-ignored, so a
 > fresh `git clone` + `npm install` on any single OS always works correctly.
 > If you switch environments, delete `node_modules` first and reinstall.
+>
+> **WSL users – install on the Linux filesystem, not on `/mnt/c/...`.**
+> Running `npm install` on a Windows drive mounted into WSL
+> (`/mnt/c/Users/...`) can silently produce a corrupted `node_modules` (stale
+> or partially-written files), which shows up as the same
+> `SyntaxError: Unexpected token '*'` even after reinstalling. This is a known
+> WSL/DrvFs limitation, not a project issue. The fix is to copy the project
+> into your Linux home directory first, then install there:
+> ```bash
+> cp -r /mnt/c/path/to/pizza_app_318483815 ~/pizza_app_318483815
+> cd ~/pizza_app_318483815/server && rm -rf node_modules package-lock.json && npm install
+> cd ~/pizza_app_318483815/client && rm -rf node_modules package-lock.json && npm install
+> ```
+> This was tested end-to-end (server tests, client build, and both dev
+> servers) on native WSL2 Ubuntu and works cleanly once run from `~/...`
+> instead of `/mnt/c/...`. On a real Linux machine (not WSL) this issue does
+> not occur at all – just clone and `npm install` normally.
 
 ### Server
 
