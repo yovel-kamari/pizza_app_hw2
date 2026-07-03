@@ -43,38 +43,11 @@ pizza_app_318483815/
 
 ## Installation and running
 
-The server and client are run in two separate terminal windows. These steps
-work the same way on **Linux, macOS, and Windows** (PowerShell, Git Bash, or WSL).
+**Prerequisites:** Node.js 18+ and npm. Open two terminal windows — one for the
+server, one for the client. These steps work the same way on Linux, macOS, and
+Windows.
 
-**Prerequisites:** Node.js 18+ and npm.
-
-> **Important – don't mix environments.** Vite's build tools (esbuild, rollup)
-> install OS-specific native binaries under `node_modules`. If you run
-> `npm install` on Windows and then try to run the client from inside WSL (or
-> vice versa) on the same `node_modules` folder, you will get errors such as
-> `SyntaxError: Unexpected token '*'`. Always run `npm install` from the same
-> shell/OS you intend to run the app in. `node_modules` is git-ignored, so a
-> fresh `git clone` + `npm install` on any single OS always works correctly.
-> If you switch environments, delete `node_modules` first and reinstall.
->
-> **WSL users – install on the Linux filesystem, not on `/mnt/c/...`.**
-> Running `npm install` on a Windows drive mounted into WSL
-> (`/mnt/c/Users/...`) can silently produce a corrupted `node_modules` (stale
-> or partially-written files), which shows up as the same
-> `SyntaxError: Unexpected token '*'` even after reinstalling. This is a known
-> WSL/DrvFs limitation, not a project issue. The fix is to copy the project
-> into your Linux home directory first, then install there:
-> ```bash
-> cp -r /mnt/c/path/to/pizza_app_318483815 ~/pizza_app_318483815
-> cd ~/pizza_app_318483815/server && rm -rf node_modules package-lock.json && npm install
-> cd ~/pizza_app_318483815/client && rm -rf node_modules package-lock.json && npm install
-> ```
-> This was tested end-to-end (server tests, client build, and both dev
-> servers) on native WSL2 Ubuntu and works cleanly once run from `~/...`
-> instead of `/mnt/c/...`. On a real Linux machine (not WSL) this issue does
-> not occur at all – just clone and `npm install` normally.
-
-### Server
+### 1. Server
 
 ```bash
 cd server
@@ -82,12 +55,11 @@ npm install
 npm start
 ```
 
-The server listens on the port from the `PORT` environment variable, defaulting
-to **3001**: `http://localhost:3001`. All routes are under the `/api` prefix.
-For development with auto-restart on file changes, use `npm run dev` (nodemon)
-instead of `npm start`.
+Runs on `http://localhost:3001` (or the port set in the `PORT` environment
+variable). All routes are under the `/api` prefix. For auto-restart on file
+changes, use `npm run dev` instead of `npm start`.
 
-### Client
+### 2. Client
 
 ```bash
 cd client
@@ -95,9 +67,27 @@ npm install
 npm run dev
 ```
 
-The Vite dev server runs on port **5173** by default: `http://localhost:5173`.
-The client talks to the server at `http://localhost:3001/api` (configured in
-`client/src/api.js`). For a production build: `npm run build`.
+Runs on `http://localhost:5173` — open this address in your browser. The
+client talks to the server at `http://localhost:3001/api`
+(`client/src/api.js`). For a production build: `npm run build`.
+
+### Troubleshooting (WSL users only)
+
+If you develop inside WSL (Windows Subsystem for Linux), make sure the project
+folder lives inside the **Linux filesystem** (e.g. `~/pizza_app_318483815`),
+**not** on a Windows-mounted drive (`/mnt/c/...`). Installing `node_modules` on
+`/mnt/c` can silently produce a broken install and errors such as
+`SyntaxError: Unexpected token '*'`, even after reinstalling. Fix:
+
+```bash
+cp -r /mnt/c/path/to/pizza_app_318483815 ~/pizza_app_318483815
+cd ~/pizza_app_318483815/server && rm -rf node_modules package-lock.json && npm install
+cd ~/pizza_app_318483815/client && rm -rf node_modules package-lock.json && npm install
+```
+
+Then run `npm start` / `npm run dev` from `~/pizza_app_318483815`. This was
+tested end-to-end on native WSL2 Ubuntu. On a real Linux machine (not WSL)
+this issue never occurs – just clone and `npm install` normally.
 
 ## API routes
 
