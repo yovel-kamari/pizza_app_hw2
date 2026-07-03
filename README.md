@@ -1,51 +1,63 @@
-# מערכת הזמנת פיצות – תרגיל 2
+# Pizza Ordering System – Exercise 2
 
-מימוש עובד ופשוט של מערכת הזמנת פיצה, בהתאם לתכנון מתרגיל 1.
-צד שרת ב‑Node.js + Express (REST API) וצד לקוח ב‑React (Vite).
-ההזמנות נשמרות בזיכרון התהליך בלבד – אין מסד נתונים.
+A simple, working implementation of a pizza ordering system, based on the design
+from Exercise 1. Server side: Node.js + Express (REST API). Client side: React
+(Vite). Orders are kept in the server process memory only – no database.
 
-## מגישים
+## Authors
 
-- יובל קמרי, ת"ז 318483815 (הסטודנט שמגיש בפועל)
-- רפאל מישייב, ת"ז 318628716
+- Yovel Kamari, ID 318483815 (the student submitting this assignment)
+- Rafael Mishayev, ID 318628716
 
-## קישור למאגר העבודה
+## Repository link
 
-<!-- יש להחליף בקישור ה‑GitHub של הזוג לפני ההגשה -->
+<!-- Replace with the pair's GitHub repository link before submitting -->
 https://github.com/<username>/pizza_app_318483815
 
-## מבנה הפרויקט
+## Project structure
 
 ```
 pizza_app_318483815/
-├── server/                 שרת Express – מקור האמת של המערכת
+├── server/                 Express server – the source of truth for the system
 │   ├── package.json
 │   ├── src/
-│   │   ├── server.js       נקודת הכניסה: מאזין לפורט ומפעיל את האפליקציה
-│   │   ├── app.js          הגדרת אפליקציית Express והנתיבים (routes)
-│   │   ├── menu.js         נתוני התפריט (מקור האמת למחירים) + פונקציות חיפוש
-│   │   ├── orderStore.js   אחסון ההזמנות בזיכרון + יצירת מזהים
-│   │   └── orderService.js וולידציה, חישוב מחיר, הכלל האישי ומעברי מצב חוקיים
-│   └── tests/              בדיקות אוטומטיות (Node test runner מובנה)
-│       ├── orderService.test.js  בדיקות יחידה: תפריט, וולידציה, מחיר, מצבים
-│       └── api.test.js            בדיקות אינטגרציה של נתיבי ה‑API
-├── client/                 לקוח React (Vite)
+│   │   ├── server.js       Entry point: reads the port and starts the app
+│   │   ├── app.js          Express app definition and routes
+│   │   ├── menu.js         Menu data (source of truth for prices) + lookup helpers
+│   │   ├── orderStore.js   In-memory order storage + id generation
+│   │   └── orderService.js Validation, pricing, the personal rule, legal status transitions
+│   └── tests/              Automated tests (Node's built-in test runner)
+│       ├── orderService.test.js  Unit tests: menu, validation, pricing, statuses
+│       └── api.test.js           Integration tests for the API routes
+├── client/                 React client (Vite)
 │   ├── package.json
 │   └── src/
-│       ├── App.jsx         מחליף תפקידים (לקוח / עובד / שליח) + טעינת התפריט
-│       ├── api.js          פונקציות קריאה ל‑API של השרת
+│       ├── App.jsx         Role switcher (customer / employee / delivery) + menu loading
+│       ├── api.js          Functions that call the server's API
 │       └── components/
-│           ├── CustomerView.jsx   תפריט, עגלה, סיכום, תשלום מדומה, מעקב הזמנה
-│           ├── EmployeeView.jsx    הזמנות פעילות ועדכון מצב
-│           └── DeliveryView.jsx    הזמנות מוכנות למשלוח וסימון כנמסרו
+│           ├── CustomerView.jsx   Menu, cart, summary, mock payment, order tracking
+│           ├── EmployeeView.jsx   Active orders and status updates
+│           └── DeliveryView.jsx   Orders ready for delivery and marking as delivered
 └── README.md
 ```
 
-## התקנה והפעלה
+## Installation and running
 
-יש להריץ את השרת ואת הלקוח בשני חלונות טרמינל נפרדים.
+The server and client are run in two separate terminal windows. These steps
+work the same way on **Linux, macOS, and Windows** (PowerShell, Git Bash, or WSL).
 
-### צד שרת
+**Prerequisites:** Node.js 18+ and npm.
+
+> **Important – don't mix environments.** Vite's build tools (esbuild, rollup)
+> install OS-specific native binaries under `node_modules`. If you run
+> `npm install` on Windows and then try to run the client from inside WSL (or
+> vice versa) on the same `node_modules` folder, you will get errors such as
+> `SyntaxError: Unexpected token '*'`. Always run `npm install` from the same
+> shell/OS you intend to run the app in. `node_modules` is git-ignored, so a
+> fresh `git clone` + `npm install` on any single OS always works correctly.
+> If you switch environments, delete `node_modules` first and reinstall.
+
+### Server
 
 ```bash
 cd server
@@ -53,10 +65,12 @@ npm install
 npm start
 ```
 
-השרת עולה על הפורט מתוך משתנה הסביבה `PORT`, וברירת המחדל היא **3001**:
-`http://localhost:3001`. הנתיבים כולם תחת הקידומת `/api`.
+The server listens on the port from the `PORT` environment variable, defaulting
+to **3001**: `http://localhost:3001`. All routes are under the `/api` prefix.
+For development with auto-restart on file changes, use `npm run dev` (nodemon)
+instead of `npm start`.
 
-### צד לקוח
+### Client
 
 ```bash
 cd client
@@ -64,64 +78,71 @@ npm install
 npm run dev
 ```
 
-שרת הפיתוח של Vite עולה כברירת מחדל על פורט **5173**: `http://localhost:5173`.
-הלקוח פונה לשרת בכתובת `http://localhost:3001/api` (מוגדר ב‑`client/src/api.js`).
-לבנייה לפרודקשן: `npm run build`.
+The Vite dev server runs on port **5173** by default: `http://localhost:5173`.
+The client talks to the server at `http://localhost:3001/api` (configured in
+`client/src/api.js`). For a production build: `npm run build`.
 
-## נתיבי ה‑API
+## API routes
 
-| Method | Path | תיאור |
-|--------|------|-------|
-| GET | `/api/menu` | החזרת התפריט |
-| POST | `/api/orders` | יצירת הזמנה (וולידציה + חישוב מחיר בשרת) |
-| GET | `/api/orders/:id` | קבלת הזמנה לפי מזהה |
-| GET | `/api/orders?status=` | סינון הזמנות לפי מצב (מערך ריק אם אין) |
-| PATCH | `/api/orders/:id/status` | עדכון מצב הזמנה (גוף: `{ "status": "preparing" }`) |
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/menu` | Return the menu |
+| POST | `/api/orders` | Create an order (validation + server-side pricing) |
+| GET | `/api/orders/:id` | Get an order by id |
+| GET | `/api/orders?status=` | Filter orders by status (empty array if none match) |
+| PATCH | `/api/orders/:id/status` | Update order status (body: `{ "status": "preparing" }`) |
 
-קודי תגובה: `200` הצלחה, `201` הזמנה נוצרה, `400` קלט חסר/לא תקין,
-`404` הזמנה לא קיימת, `409` מעבר מצב לא חוקי.
+Response codes: `200` success, `201` order created, `400` missing/invalid input,
+`404` order not found, `409` illegal status transition.
 
-## בדיקות אוטומטיות
+## Automated tests
 
-הבדיקות משתמשות ב‑Test Runner המובנה של Node (`node --test`) – ללא ספריות נוספות.
-להרצה:
+The tests use Node's built-in test runner (`node --test`) – no extra libraries.
+To run:
 
 ```bash
 cd server
 npm test
 ```
 
-הבדיקות מכסות: קיום פריטי התפריט והמחירים המדויקים, וולידציית הקלט, חישוב המחיר
-בשרת (כולל התעלמות ממחיר שנשלח מהלקוח), הכלל האישי (עד 5 פיצות), הגבלת 3 התוספות,
-כל קודי התגובה (200/201/400/404/409) ומעברי המצב החוקיים והלא‑חוקיים.
+The tests cover: the required menu items and exact prices, input validation,
+server-side price calculation (including ignoring any price sent by the
+client), the personal rule (max 5 pizzas), the 3-topping limit, all response
+codes (200/201/400/404/409), and legal/illegal status transitions.
 
-## היכן מחושב המחיר ולמה
+## Where the price is calculated, and why
 
-המחיר הכולל מחושב **אך ורק בשרת**, בקובץ
-[`server/src/orderService.js`](server/src/orderService.js) (הפונקציה
-`validateAndPriceOrder`). לכל פיצה: `מחיר בסיס + מחיר גודל + סכום התוספות`,
-כאשר כל הערכים נלקחים מהתפריט שבשרת (`menu.js`). השרת מתעלם מכל מחיר שנשלח
-מהלקוח. הסיבה: השרת הוא מקור האמת – אסור לסמוך על נתונים שמגיעים מהדפדפן,
-שאותם המשתמש יכול לשנות. המחיר שמוצג בלקוח לפני ההזמנה הוא **הערכה בלבד**,
-והמחיר הסופי מגיע מתשובת השרת ומוצג באזור האישור.
+The total price is calculated **only on the server**, in
+[`server/src/orderService.js`](server/src/orderService.js) (the
+`validateAndPriceOrder` function). For each pizza: `base price + size price +
+sum of toppings`, with every value taken from the server's menu (`menu.js`).
+The server ignores any price sent by the client. Reason: the server is the
+source of truth – data coming from the browser cannot be trusted, since the
+user can modify it. The price shown on the client before checkout is only an
+**estimate**; the final price comes from the server's response and is shown in
+the confirmation area.
 
-## הכלל האישי של הזוג
+## The pair's personal rule
 
-הספרה האחרונה בת"ז של המגיש (318483815) היא **5**, ולכן הכלל הוא:
-**אי אפשר להזמין יותר מחמש פיצות באותה הזמנה.**
+The last digit of the submitter's ID (318483815) is **5**, so the rule is:
+**an order cannot contain more than five pizzas.**
 
-הכלל נאכף בשרת ב‑[`server/src/orderService.js`](server/src/orderService.js)
-(הקבוע `MAX_PIZZAS_PER_ORDER = 5`) – הזמנה עם יותר מ‑5 פיצות מוחזרת עם `400`.
-בנוסף קיים מנגנון מונע בצד הלקוח
-([`client/src/components/CustomerView.jsx`](client/src/components/CustomerView.jsx))
-שמונע הוספת פיצה שישית לעגלה ומציג הודעה, אך האכיפה המחייבת היא בשרת.
+The rule is enforced on the server in
+[`server/src/orderService.js`](server/src/orderService.js)
+(the constant `MAX_PIZZAS_PER_ORDER = 5`) – an order with more than 5 pizzas is
+rejected with `400`. There is also a client-side guard in
+[`client/src/components/CustomerView.jsx`](client/src/components/CustomerView.jsx)
+that prevents adding a sixth pizza to the cart and shows a message, but the
+binding enforcement is on the server.
 
-## שינויים מהתכנון של תרגיל 1
+## Changes from the Exercise 1 design
 
-התכנון נשמר כפי שהוא. ההתאמות היחידות הן טכניות ומתחייבות מהמימוש:
-מחלקות התכנון הפכו למבני נתונים ולנתיבי REST (למשל הפעולות `createOrder`,
-`calculateTotal`, `updateStatus` של `Order` מיוצגות ע"י נתיבי ה‑API), והתשלום
-מיוצג כשדה `paymentStatus` בהזמנה במקום מחלקה נפרדת, מאחר שהתשלום מדומה בלבד.
+The design itself was kept as is. The only adjustments are technical ones
+required by the implementation: the design's classes became data structures and
+REST routes (for example, `Order`'s `createOrder`, `calculateTotal`, and
+`updateStatus` operations are represented by the API routes), and payment is
+represented as a `paymentStatus` field on the order instead of a separate class,
+since payment is only simulated.
 
 ---
 
