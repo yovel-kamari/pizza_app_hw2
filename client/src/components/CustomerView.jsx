@@ -16,6 +16,15 @@ function linePrice(menu, line) {
   return (pizza?.basePrice || 0) + (size?.price || 0) + toppings;
 }
 
+// Mirrors the server's phone validation for immediate UI feedback.
+// The server remains the binding source of truth.
+function isValidPhone(value) {
+  const trimmed = value.trim();
+  if (!/^\+?[\d\s\-()]+$/.test(trimmed)) return false;
+  const digitCount = (trimmed.match(/\d/g) || []).length;
+  return digitCount >= 7 && digitCount <= 15;
+}
+
 function nameOf(list, id) {
   return list.find((x) => x.id === id)?.name || id;
 }
@@ -91,6 +100,10 @@ export default function CustomerView({ menu }) {
     }
     if (!customerName.trim() || !phone.trim() || !deliveryAddress.trim()) {
       setMessage('Please fill in name, phone and delivery address.');
+      return;
+    }
+    if (!isValidPhone(phone)) {
+      setMessage('Please enter a valid phone number (digits only, 7-15 digits).');
       return;
     }
 

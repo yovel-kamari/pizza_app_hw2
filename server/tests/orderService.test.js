@@ -74,6 +74,43 @@ describe('validateAndPriceOrder - required fields', () => {
   });
 });
 
+describe('validateAndPriceOrder - phone format', () => {
+  test('rejects letters in the phone number', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, phone: 'abcdefg', pizzas: makePizzas(1) });
+    assert.equal(r.ok, false);
+  });
+
+  test('rejects a phone that mixes letters and digits', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, phone: '050abc4567', pizzas: makePizzas(1) });
+    assert.equal(r.ok, false);
+  });
+
+  test('rejects a phone that is too short', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, phone: '123', pizzas: makePizzas(1) });
+    assert.equal(r.ok, false);
+  });
+
+  test('rejects a phone that is too long', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, phone: '1234567890123456', pizzas: makePizzas(1) });
+    assert.equal(r.ok, false);
+  });
+
+  test('accepts a plain digit phone number', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, phone: '0501234567', pizzas: makePizzas(1) });
+    assert.equal(r.ok, true);
+  });
+
+  test('accepts a phone with hyphens', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, phone: '050-123-4567', pizzas: makePizzas(1) });
+    assert.equal(r.ok, true);
+  });
+
+  test('accepts a phone with an international +country code', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, phone: '+972501234567', pizzas: makePizzas(1) });
+    assert.equal(r.ok, true);
+  });
+});
+
 describe('validateAndPriceOrder - menu validation', () => {
   test('rejects an unknown pizza id', () => {
     const r = validateAndPriceOrder({ ...baseOrder, pizzas: [{ pizzaId: 'hawaii', sizeId: 'small' }] });

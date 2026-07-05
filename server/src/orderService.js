@@ -18,6 +18,22 @@ function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
+// A phone number may contain digits, spaces, hyphens, parentheses and an
+// optional leading '+', and must contain between 7 and 15 digits overall.
+const PHONE_CHARS_REGEX = /^\+?[\d\s\-()]+$/;
+
+function isValidPhone(value) {
+  if (!isNonEmptyString(value)) {
+    return false;
+  }
+  const trimmed = value.trim();
+  if (!PHONE_CHARS_REGEX.test(trimmed)) {
+    return false;
+  }
+  const digitCount = (trimmed.match(/\d/g) || []).length;
+  return digitCount >= 7 && digitCount <= 15;
+}
+
 // Validates the incoming order body and, if valid, builds the priced pizza lines.
 // Returns { ok: true, pizzas, totalPrice } or { ok: false, error }.
 export function validateAndPriceOrder(body) {
@@ -31,8 +47,8 @@ export function validateAndPriceOrder(body) {
   if (!isNonEmptyString(customerName)) {
     return { ok: false, error: 'customerName is required.' };
   }
-  if (!isNonEmptyString(phone)) {
-    return { ok: false, error: 'phone is required.' };
+  if (!isValidPhone(phone)) {
+    return { ok: false, error: 'phone must be a valid phone number (7-15 digits).' };
   }
   if (!isNonEmptyString(deliveryAddress)) {
     return { ok: false, error: 'deliveryAddress is required.' };

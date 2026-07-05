@@ -77,6 +77,11 @@ describe('POST /api/orders', () => {
     assert.equal(res.status, 400);
   });
 
+  test('rejects a phone number containing letters (400)', async () => {
+    const { res } = await createValidOrder({ phone: 'abcdefg' });
+    assert.equal(res.status, 400);
+  });
+
   test('rejects more than 5 pizzas - personal rule (400)', async () => {
     const pizzas = Array.from({ length: 6 }, () => ({ pizzaId: 'margherita', sizeId: 'small' }));
     const { res } = await createValidOrder({ pizzas });
