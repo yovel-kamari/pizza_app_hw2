@@ -120,6 +120,9 @@ export default function CustomerView({ menu }) {
       // Payment "succeeded" and the order was created on the server.
       setConfirmation(order);
       setMessage('');
+      // Pre-fill the tracking box with the new order's id, since this is the
+      // only place the id is ever shown — the customer must note it down.
+      setTrackId(order.id);
       // Clear the cart for the next order.
       setCart([]);
       setPizzaId('');
@@ -272,6 +275,10 @@ export default function CustomerView({ menu }) {
           </p>
           <p>
             Total charged (from server): <strong>₪{confirmation.totalPrice}</strong>
+          </p>
+          <p className="hint">
+            Save this order number — it's the only way to check your order's
+            status later. It's already filled in below.
           </p>
         </section>
       )}
