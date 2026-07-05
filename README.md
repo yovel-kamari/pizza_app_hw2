@@ -11,8 +11,7 @@ from Exercise 1. Server side: Node.js + Express (REST API). Client side: React
 
 ## Repository link
 
-<!-- Replace with the pair's GitHub repository link before submitting -->
-https://github.com/<username>/pizza_app_318483815
+https://github.com/yovel-kamari/pizza_app_hw2
 
 ## Project structure
 
