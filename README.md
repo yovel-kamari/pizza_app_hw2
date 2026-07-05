@@ -132,39 +132,35 @@ server-side price calculation (including ignoring any price sent by the
 client), the personal rule (max 5 pizzas), the 3-topping limit, all response
 codes (200/201/400/404/409), and legal/illegal status transitions.
 
-## Where the price is calculated, and why
+## היכן מחושב המחיר, ולמה
 
-The total price is calculated **only on the server**, in
-[`server/src/orderService.js`](server/src/orderService.js) (the
-`validateAndPriceOrder` function). For each pizza: `base price + size price +
-sum of toppings`, with every value taken from the server's menu (`menu.js`).
-The server ignores any price sent by the client. Reason: the server is the
-source of truth – data coming from the browser cannot be trusted, since the
-user can modify it. The price shown on the client before checkout is only an
-**estimate**; the final price comes from the server's response and is shown in
-the confirmation area.
+המחיר הכולל מחושב **אך ורק בשרת**, בקובץ
+[`server/src/orderService.js`](server/src/orderService.js) (הפונקציה
+`validateAndPriceOrder`). לכל פיצה: `מחיר בסיס + מחיר גודל + סכום התוספות`,
+כאשר כל הערכים נלקחים מהתפריט שבשרת (`menu.js`). השרת מתעלם מכל מחיר שנשלח
+מהלקוח. הסיבה: השרת הוא מקור האמת – אי אפשר לסמוך על נתונים שמגיעים מהדפדפן,
+מכיוון שהמשתמש יכול לשנות אותם. המחיר שמוצג בלקוח לפני התשלום הוא **הערכה
+בלבד**; המחיר הסופי מגיע מתשובת השרת ומוצג באזור האישור.
 
-## The pair's personal rule
+## הכלל האישי של הזוג
 
-The last digit of the submitter's ID (318483815) is **5**, so the rule is:
-**an order cannot contain more than five pizzas.**
+הספרה האחרונה בתעודת הזהות של המגיש (318483815) היא **5**, ולכן הכלל הוא:
+**אי אפשר להזמין יותר מחמש פיצות באותה הזמנה.**
 
-The rule is enforced on the server in
+הכלל נאכף בשרת בקובץ
 [`server/src/orderService.js`](server/src/orderService.js)
-(the constant `MAX_PIZZAS_PER_ORDER = 5`) – an order with more than 5 pizzas is
-rejected with `400`. There is also a client-side guard in
-[`client/src/components/CustomerView.jsx`](client/src/components/CustomerView.jsx)
-that prevents adding a sixth pizza to the cart and shows a message, but the
-binding enforcement is on the server.
+(הקבוע `MAX_PIZZAS_PER_ORDER = 5`) – הזמנה עם יותר מ‑5 פיצות נדחית עם קוד
+`400`. בנוסף קיים מנגנון מונע בצד הלקוח
+([`client/src/components/CustomerView.jsx`](client/src/components/CustomerView.jsx))
+שמונע הוספת פיצה שישית לעגלה ומציג הודעה, אך האכיפה המחייבת היא בשרת.
 
-## Changes from the Exercise 1 design
+## שינויים מהתכנון של תרגיל 1
 
-The design itself was kept as is. The only adjustments are technical ones
-required by the implementation: the design's classes became data structures and
-REST routes (for example, `Order`'s `createOrder`, `calculateTotal`, and
-`updateStatus` operations are represented by the API routes), and payment is
-represented as a `paymentStatus` field on the order instead of a separate class,
-since payment is only simulated.
+התכנון עצמו נשמר כפי שהוא. ההתאמות היחידות הן טכניות ומתחייבות מהמימוש:
+המחלקות מהתכנון הפכו למבני נתונים ולנתיבי REST (למשל הפעולות `createOrder`,
+`calculateTotal` ו‑`updateStatus` של `Order` מיוצגות על ידי נתיבי ה‑API),
+והתשלום מיוצג כשדה `paymentStatus` בהזמנה במקום מחלקה נפרדת, מאחר שהתשלום
+מדומה בלבד.
 
 ---
 
