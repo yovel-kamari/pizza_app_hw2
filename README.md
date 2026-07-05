@@ -44,27 +44,7 @@ pizza_app_318483815/
 ## Installation and running
 
 **Prerequisites:** Node.js 18+ and npm. Open two terminal windows — one for the
-server, one for the client.
-
-### Windows
-
-Run these in PowerShell, Command Prompt, or Git Bash.
-
-**Terminal 1 – server:**
-```powershell
-cd server
-npm install
-npm start
-```
-
-**Terminal 2 – client:**
-```powershell
-cd client
-npm install
-npm run dev
-```
-
-### Linux (including WSL)
+server, one for the client. Same commands on Windows, macOS, and Linux:
 
 **Terminal 1 – server:**
 ```bash
@@ -80,17 +60,12 @@ npm install
 npm run dev
 ```
 
-> **WSL users:** the project folder must be inside the **Linux filesystem**
-> (e.g. `~/pizza_app_318483815`), **not** on a Windows-mounted drive
-> (`/mnt/c/...`). Installing `node_modules` on `/mnt/c` can silently produce a
-> broken install and errors such as `SyntaxError: Unexpected token '*'`, even
-> after reinstalling. If your project currently sits under `/mnt/c`, copy it
-> into your Linux home directory first and install there:
-> ```bash
-> cp -r /mnt/c/path/to/pizza_app_318483815 ~/pizza_app_318483815
-> cd ~/pizza_app_318483815/server && rm -rf node_modules package-lock.json && npm install
-> cd ~/pizza_app_318483815/client && rm -rf node_modules package-lock.json && npm install
-> ```
+> **Linux/WSL note:** the project folder must be inside the Linux filesystem
+> (e.g. `~/pizza_app_318483815`), not on a Windows-mounted drive (`/mnt/c/...`).
+> Installing on `/mnt/c` from WSL can produce a broken install and errors like
+> `SyntaxError: Unexpected token '*'`. If needed, move the project first:
+> `cp -r /mnt/c/path/to/pizza_app_318483815 ~/pizza_app_318483815`, then
+> `rm -rf node_modules package-lock.json && npm install` in each folder.
 > Then run `npm start` / `npm run dev` from `~/pizza_app_318483815`. This was
 > tested end-to-end on native WSL2 Ubuntu. On a real Linux machine (not WSL)
 > this issue never occurs – just clone and `npm install` normally.
