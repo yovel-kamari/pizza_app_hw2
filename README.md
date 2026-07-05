@@ -6,7 +6,7 @@ from Exercise 1. Server side: Node.js + Express (REST API). Client side: React
 
 ## Authors
 
-- Yovel Kamari, ID 318483815 (the student submitting this assignment)
+- Yovel Kamari, ID 318483815 
 - Rafael Mishayev, ID 318628716
 
 ## Repository link
@@ -44,50 +44,65 @@ pizza_app_318483815/
 ## Installation and running
 
 **Prerequisites:** Node.js 18+ and npm. Open two terminal windows — one for the
-server, one for the client. These steps work the same way on Linux, macOS, and
-Windows.
+server, one for the client.
 
-### 1. Server
+### Windows
 
+Run these in PowerShell, Command Prompt, or Git Bash.
+
+**Terminal 1 – server:**
+```powershell
+cd server
+npm install
+npm start
+```
+
+**Terminal 2 – client:**
+```powershell
+cd client
+npm install
+npm run dev
+```
+
+### Linux (including WSL)
+
+**Terminal 1 – server:**
 ```bash
 cd server
 npm install
 npm start
 ```
 
-Runs on `http://localhost:3001` (or the port set in the `PORT` environment
-variable). All routes are under the `/api` prefix. For auto-restart on file
-changes, use `npm run dev` instead of `npm start`.
-
-### 2. Client
-
+**Terminal 2 – client:**
 ```bash
 cd client
 npm install
 npm run dev
 ```
 
-Runs on `http://localhost:5173` — open this address in your browser. The
-client talks to the server at `http://localhost:3001/api`
-(`client/src/api.js`). For a production build: `npm run build`.
+> **WSL users:** the project folder must be inside the **Linux filesystem**
+> (e.g. `~/pizza_app_318483815`), **not** on a Windows-mounted drive
+> (`/mnt/c/...`). Installing `node_modules` on `/mnt/c` can silently produce a
+> broken install and errors such as `SyntaxError: Unexpected token '*'`, even
+> after reinstalling. If your project currently sits under `/mnt/c`, copy it
+> into your Linux home directory first and install there:
+> ```bash
+> cp -r /mnt/c/path/to/pizza_app_318483815 ~/pizza_app_318483815
+> cd ~/pizza_app_318483815/server && rm -rf node_modules package-lock.json && npm install
+> cd ~/pizza_app_318483815/client && rm -rf node_modules package-lock.json && npm install
+> ```
+> Then run `npm start` / `npm run dev` from `~/pizza_app_318483815`. This was
+> tested end-to-end on native WSL2 Ubuntu. On a real Linux machine (not WSL)
+> this issue never occurs – just clone and `npm install` normally.
 
-### Troubleshooting (WSL users only)
+### Once both are running
 
-If you develop inside WSL (Windows Subsystem for Linux), make sure the project
-folder lives inside the **Linux filesystem** (e.g. `~/pizza_app_318483815`),
-**not** on a Windows-mounted drive (`/mnt/c/...`). Installing `node_modules` on
-`/mnt/c` can silently produce a broken install and errors such as
-`SyntaxError: Unexpected token '*'`, even after reinstalling. Fix:
-
-```bash
-cp -r /mnt/c/path/to/pizza_app_318483815 ~/pizza_app_318483815
-cd ~/pizza_app_318483815/server && rm -rf node_modules package-lock.json && npm install
-cd ~/pizza_app_318483815/client && rm -rf node_modules package-lock.json && npm install
-```
-
-Then run `npm start` / `npm run dev` from `~/pizza_app_318483815`. This was
-tested end-to-end on native WSL2 Ubuntu. On a real Linux machine (not WSL)
-this issue never occurs – just clone and `npm install` normally.
+- Server: `http://localhost:3001` (or the port set in the `PORT` environment
+  variable). All routes are under the `/api` prefix. For auto-restart on file
+  changes, use `npm run dev` instead of `npm start`.
+- Client: `http://localhost:5173` — open this address in your browser. The
+  client talks to the server at `http://localhost:3001/api`
+  (`client/src/api.js`). For a production build: `npm run build`.
 
 ## API routes
 
