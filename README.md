@@ -61,12 +61,7 @@ npm run dev
 ```
 
 > **WSL note:** keep the project under the Linux filesystem (e.g. `~/...`), not
-> `/mnt/c/...` — installing there can break `node_modules`. If needed:
-> `cp -r /mnt/c/path/to/pizza_app_318483815 ~/pizza_app_318483815`, then
-> reinstall (`rm -rf node_modules package-lock.json && npm install`) in each folder.
-> Then run `npm start` / `npm run dev` from `~/pizza_app_318483815`. This was
-> tested end-to-end on native WSL2 Ubuntu. On a real Linux machine (not WSL)
-> this issue never occurs – just clone and `npm install` normally.
+> `/mnt/c/...` — installing there can break `node_modules`.
 
 ### Once both are running
 
