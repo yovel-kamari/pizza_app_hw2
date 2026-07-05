@@ -60,12 +60,10 @@ npm install
 npm run dev
 ```
 
-> **Linux/WSL note:** the project folder must be inside the Linux filesystem
-> (e.g. `~/pizza_app_318483815`), not on a Windows-mounted drive (`/mnt/c/...`).
-> Installing on `/mnt/c` from WSL can produce a broken install and errors like
-> `SyntaxError: Unexpected token '*'`. If needed, move the project first:
+> **WSL note:** keep the project under the Linux filesystem (e.g. `~/...`), not
+> `/mnt/c/...` — installing there can break `node_modules`. If needed:
 > `cp -r /mnt/c/path/to/pizza_app_318483815 ~/pizza_app_318483815`, then
-> `rm -rf node_modules package-lock.json && npm install` in each folder.
+> reinstall (`rm -rf node_modules package-lock.json && npm install`) in each folder.
 > Then run `npm start` / `npm run dev` from `~/pizza_app_318483815`. This was
 > tested end-to-end on native WSL2 Ubuntu. On a real Linux machine (not WSL)
 > this issue never occurs – just clone and `npm install` normally.
