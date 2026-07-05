@@ -111,6 +111,65 @@ describe('validateAndPriceOrder - phone format', () => {
   });
 });
 
+describe('validateAndPriceOrder - customer name format', () => {
+  test('rejects a name made only of digits', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, customerName: '12345', pizzas: makePizzas(1) });
+    assert.equal(r.ok, false);
+  });
+
+  test('rejects a name with digits mixed in', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, customerName: 'Yovel123', pizzas: makePizzas(1) });
+    assert.equal(r.ok, false);
+  });
+
+  test('rejects a name with symbols', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, customerName: 'abc!!!', pizzas: makePizzas(1) });
+    assert.equal(r.ok, false);
+  });
+
+  test('accepts a plain English name', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, customerName: 'Yovel Kamari', pizzas: makePizzas(1) });
+    assert.equal(r.ok, true);
+  });
+
+  test('accepts a Hebrew name', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, customerName: 'יובל קמרי', pizzas: makePizzas(1) });
+    assert.equal(r.ok, true);
+  });
+
+  test('accepts a hyphenated name', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, customerName: 'Jean-Paul', pizzas: makePizzas(1) });
+    assert.equal(r.ok, true);
+  });
+});
+
+describe('validateAndPriceOrder - delivery address format', () => {
+  test('rejects an address made only of digits', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, deliveryAddress: '12345', pizzas: makePizzas(1) });
+    assert.equal(r.ok, false);
+  });
+
+  test('rejects an address made only of symbols', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, deliveryAddress: '!!!', pizzas: makePizzas(1) });
+    assert.equal(r.ok, false);
+  });
+
+  test('accepts a street name with a house number', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, deliveryAddress: 'Herzl 1', pizzas: makePizzas(1) });
+    assert.equal(r.ok, true);
+  });
+
+  test('accepts a Hebrew address with a number', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, deliveryAddress: 'רחוב הרצל 1', pizzas: makePizzas(1) });
+    assert.equal(r.ok, true);
+  });
+
+  test('accepts an address with an apartment number and comma', () => {
+    const r = validateAndPriceOrder({ ...baseOrder, deliveryAddress: '123 Main St, Apt 4', pizzas: makePizzas(1) });
+    assert.equal(r.ok, true);
+  });
+});
+
 describe('validateAndPriceOrder - menu validation', () => {
   test('rejects an unknown pizza id', () => {
     const r = validateAndPriceOrder({ ...baseOrder, pizzas: [{ pizzaId: 'hawaii', sizeId: 'small' }] });

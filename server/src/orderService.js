@@ -34,6 +34,28 @@ function isValidPhone(value) {
   return digitCount >= 7 && digitCount <= 15;
 }
 
+// A name may contain Hebrew/Latin letters, spaces, hyphens, apostrophes and
+// dots (e.g. "Jean-Paul", "O'Brien") - but no digits or other symbols.
+const NAME_REGEX = /^[a-zA-Z֐-׿\s'.-]+$/;
+
+function isValidName(value) {
+  return isNonEmptyString(value) && NAME_REGEX.test(value.trim());
+}
+
+// An address may contain Hebrew/Latin letters, digits (house/street/apartment
+// numbers) and basic punctuation, but must include at least one letter so a
+// bare number or symbols alone aren't accepted as an address.
+const ADDRESS_CHARS_REGEX = /^[a-zA-Z0-9֐-׿\s,./#'-]+$/;
+const ADDRESS_HAS_LETTER_REGEX = /[a-zA-Z֐-׿]/;
+
+function isValidAddress(value) {
+  if (!isNonEmptyString(value)) {
+    return false;
+  }
+  const trimmed = value.trim();
+  return ADDRESS_CHARS_REGEX.test(trimmed) && ADDRESS_HAS_LETTER_REGEX.test(trimmed);
+}
+
 // Validates the incoming order body and, if valid, builds the priced pizza lines.
 // Returns { ok: true, pizzas, totalPrice } or { ok: false, error }.
 export function validateAndPriceOrder(body) {
@@ -44,14 +66,14 @@ export function validateAndPriceOrder(body) {
   const { customerName, phone, deliveryAddress, pizzas } = body;
 
   // Required customer details.
-  if (!isNonEmptyString(customerName)) {
-    return { ok: false, error: 'customerName is required.' };
+  if (!isValidName(customerName)) {
+    return { ok: false, error: 'customerName must contain letters only.' };
   }
   if (!isValidPhone(phone)) {
     return { ok: false, error: 'phone must be a valid phone number (7-15 digits).' };
   }
-  if (!isNonEmptyString(deliveryAddress)) {
-    return { ok: false, error: 'deliveryAddress is required.' };
+  if (!isValidAddress(deliveryAddress)) {
+    return { ok: false, error: 'deliveryAddress must be a valid address.' };
   }
 
   // At least one pizza is required.

@@ -82,6 +82,21 @@ describe('POST /api/orders', () => {
     assert.equal(res.status, 400);
   });
 
+  test('rejects a customer name containing digits (400)', async () => {
+    const { res } = await createValidOrder({ customerName: 'Yovel123' });
+    assert.equal(res.status, 400);
+  });
+
+  test('rejects a delivery address with no letters (400)', async () => {
+    const { res } = await createValidOrder({ deliveryAddress: '12345' });
+    assert.equal(res.status, 400);
+  });
+
+  test('accepts an address containing a house number (201)', async () => {
+    const { res } = await createValidOrder({ deliveryAddress: 'Herzl 1' });
+    assert.equal(res.status, 201);
+  });
+
   test('rejects more than 5 pizzas - personal rule (400)', async () => {
     const pizzas = Array.from({ length: 6 }, () => ({ pizzaId: 'margherita', sizeId: 'small' }));
     const { res } = await createValidOrder({ pizzas });

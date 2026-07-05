@@ -16,13 +16,22 @@ function linePrice(menu, line) {
   return (pizza?.basePrice || 0) + (size?.price || 0) + toppings;
 }
 
-// Mirrors the server's phone validation for immediate UI feedback.
+// Mirrors the server's input validation for immediate UI feedback.
 // The server remains the binding source of truth.
 function isValidPhone(value) {
   const trimmed = value.trim();
   if (!/^\+?[\d\s\-()]+$/.test(trimmed)) return false;
   const digitCount = (trimmed.match(/\d/g) || []).length;
   return digitCount >= 7 && digitCount <= 15;
+}
+
+function isValidName(value) {
+  return /^[a-zA-Z֐-׿\s'.-]+$/.test(value.trim());
+}
+
+function isValidAddress(value) {
+  const trimmed = value.trim();
+  return /^[a-zA-Z0-9֐-׿\s,./#'-]+$/.test(trimmed) && /[a-zA-Z֐-׿]/.test(trimmed);
 }
 
 function nameOf(list, id) {
@@ -102,8 +111,16 @@ export default function CustomerView({ menu }) {
       setMessage('Please fill in name, phone and delivery address.');
       return;
     }
+    if (!isValidName(customerName)) {
+      setMessage('Please enter a name with letters only.');
+      return;
+    }
     if (!isValidPhone(phone)) {
       setMessage('Please enter a valid phone number (digits only, 7-15 digits).');
+      return;
+    }
+    if (!isValidAddress(deliveryAddress)) {
+      setMessage('Please enter a valid delivery address.');
       return;
     }
 
