@@ -65,12 +65,8 @@ npm run dev
 
 ### Once both are running
 
-- Server: `http://localhost:3001` (or the port set in the `PORT` environment
-  variable). All routes are under the `/api` prefix. For auto-restart on file
-  changes, use `npm run dev` instead of `npm start`.
-- Client: `http://localhost:5173` — open this address in your browser. The
-  client talks to the server at `http://localhost:3001/api`
-  (`client/src/api.js`). For a production build: `npm run build`.
+- Server: `http://localhost:3001` (or `PORT` env var).
+- Client: `http://localhost:5173` — open this in your browser.
 
 ## API routes
 
